@@ -14,5 +14,5 @@ keywords = ["agent-skills", "claude-code", "codex", "security", "scanner", "mcp"
 [project.scripts]
 skill-scan = "skill_scan.cli:main"
 
-[tool.setuptools]
-packages = ["skill_scan"]
+[tool.setuptools.packages.find]
+include = ["skill_scan*"]

@@ -1,12 +1,31 @@
-"""Command line entry point: skill-scan [path] [--json] [--fail-under N]"""
+"""Command line entry point: skill-scan [path] [--json] [--fail-under N]
+
+Subcommands (vendored sibling tools, one toolchain):
+  skill-scan agentmd ...   lint AGENTS.md / CLAUDE.md (agentmd-lint)
+  skill-scan context ...   pack a repo under a token budget (context-budget)
+  skill-scan env ...       check .env against .env.example (env-doctor)
+Bare `skill-scan <path>` still scans a skill, unchanged.
+"""
 import argparse
 import json
 import sys
 
 from .scanner import scan
 
+_SUBCOMMANDS = ("agentmd", "context", "env")
+
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in _SUBCOMMANDS:
+        name, rest = argv[0], argv[1:]
+        if name == "agentmd":
+            from .agentmd.cli import main as tool_main
+        elif name == "context":
+            from .context.cli import main as tool_main
+        else:
+            from .env.cli import main as tool_main
+        return tool_main(rest)
     parser = argparse.ArgumentParser(
         prog="skill-scan",
         description="Static safety scanner for agent skills. "

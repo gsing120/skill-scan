@@ -21,6 +21,23 @@ skill-scan ./some-skill --json # machine-readable, for CI
 Every finding names the file, line, rule and evidence. Score is 0-100;
 `--fail-under` sets the CI gate (default 70).
 
+## One toolchain
+
+skill-scan also carries its sibling agent-tooling checks as
+subcommands, vendored in with the same flags and exit codes, so one
+install covers the everyday agent setup audit:
+
+```sh
+skill-scan agentmd AGENTS.md     # lint agent instruction files
+skill-scan context . --budget 32000  # pack a repo under a token budget
+skill-scan env                   # check .env against .env.example
+```
+
+Bare `skill-scan <path>` still scans a skill, unchanged. Run
+`skill-scan <subcommand> --help` for each tool's full options. The
+standalone repos (agentmd-lint, context-budget, env-doctor) remain
+available if you want just one piece.
+
 ## GitHub Action
 
 ```yaml
