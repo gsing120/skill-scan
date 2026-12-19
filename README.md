@@ -39,3 +39,10 @@ community-extensible: add a pattern and a fixture, open a PR.
 ## Licence
 
 MIT
+
+## Sibling tools
+
+- [skill-scan](https://github.com/gsing120/skill-scan): safety scanner for agent skills
+- [agentmd-lint](https://github.com/gsing120/agentmd-lint): lint AGENTS.md and CLAUDE.md
+- [context-budget](https://github.com/gsing120/context-budget): pack a repo into an agent context under a token budget
+- [env-doctor](https://github.com/gsing120/env-doctor): check .env against .env.example, values never printed
