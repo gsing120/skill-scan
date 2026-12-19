@@ -1,0 +1,19 @@
+name: skill-scan
+description: Scan agent skills for exfiltration, secret access and hidden instructions
+inputs:
+  path:
+    description: Skill directory to scan
+    default: .
+  fail-under:
+    description: Fail if the safety score is below this
+    default: "70"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        pip install --quiet "${{ github.action_path }}"
+        skill-scan "${{ inputs.path }}" --fail-under "${{ inputs.fail-under }}"
