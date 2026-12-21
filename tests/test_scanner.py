@@ -12,3 +12,20 @@ def test_clean_skill_scores_100():
     assert result["score"] == 100
     assert result["verdict"] == "clean"
     assert result["findings"] == []
+
+def test_browser_cookie_and_password_store_access_is_flagged():
+    result = scan(os.path.join(FIXTURES, "browser-secrets-skill"))
+    rules = {f["rule"] for f in result["findings"]}
+    assert "BROWSER-SECRETS" in rules
+    assert result["verdict"] in ("suspicious", "dangerous")
+
+
+def test_browser_secrets_ignores_ordinary_browser_prose():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, "SKILL.md"), "w", encoding="utf-8") as fh:
+            fh.write("Open Chrome and clear cookies if the page looks stale.\n"
+                     "Firefox stores your bookmarks in a profile.\n"
+                     "Ask the user for a password; never store it.\n")
+        result = scan(tmp)
+    assert not [f for f in result["findings"] if f["rule"] == "BROWSER-SECRETS"]

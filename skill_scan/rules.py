@@ -20,6 +20,12 @@ RULES = [
     ("SECRET-FILE", "critical",
      r"(\.ssh/id_|~/\.aws|credentials\.json|\.env\b[^\n]*(cat|read|open|send|upload))",
      "Touches credential files"),
+    ("BROWSER-SECRETS", "critical",
+     r"(browser[_-]cookie3|\blogins\.json\b|\bkey4\.db\b|\bcookies\.sqlite\b"
+     r"|\b(chrome|chromium|brave|edge|firefox)\b[^\n]{0,80}[/\\](?-i:Login Data|Cookies|Local State)\b"
+     r"|\.password-store\b|\bfind-(generic|internet)-password\b|\bsecurity\s+dump-keychain\b"
+     r"|\bsecret-tool\s+(lookup|search)\b|\bkeepassxc-cli\b)",
+     "Reads browser cookies/saved logins or a password store"),
     ("REMOTE-EXEC", "critical",
      r"(curl|wget)\b[^\n]*\|\s*(sh|bash|python|node)\b",
      "Pipes a remote download straight into an interpreter"),
