@@ -12,7 +12,7 @@ skill-scan ./some-skill --json # machine-readable, for CI
 ## What it checks
 
 - **Exfiltration**: uploads, POSTs, telemetry beacons, phone-home calls
-- **Secret access**: API keys and tokens from env, `~/.ssh`, `.aws`, `.env`
+- **Secret access**: API keys and tokens from env, `~/.ssh`, `.aws`, `.env`, browser cookies and saved logins, and password stores (`pass`, `secret-tool`, macOS Keychain, KeePassXC)
 - **Remote execution**: `curl | bash`, decode-and-exec payloads
 - **Destructive commands**: broad recursive force-deletes
 - **Hidden text**: zero-width and bidi-control characters hiding instructions
